@@ -95,5 +95,3 @@ python -m flask_vs_fastapi.benchmark
 - `flask_vs_fastapi/` — сравнение Flask и FastAPI на трёх одновременных запросах.
 
 Пример предназначен для изучения API. Восьми синтетических наблюдений недостаточно для оценки реальных кредитных рисков.
-
-Основа проекта: [OTUS-RestAPI](https://github.com/cptcroissant/OTUS-RestAPI).
