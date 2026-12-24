@@ -1,0 +1,231 @@
+openapi: 3.1.0
+info:
+  title: Credit Scoring API
+  description: Учебный пример на восьми синтетических наблюдениях.
+  version: '1.0'
+paths:
+  /:
+    get:
+      summary: Home
+      operationId: home__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            text/html:
+              schema:
+                type: string
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /model:
+    get:
+      summary: Metadata
+      operationId: metadata_model_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelInfo'
+  /predict:
+    post:
+      summary: Predict
+      operationId: predict_predict_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditApplication'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prediction'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /predict/batch:
+    post:
+      summary: Batch
+      operationId: batch_predict_batch_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: '#/components/schemas/CreditApplication'
+              type: array
+              maxItems: 32
+              minItems: 1
+              title: Applications
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Prediction'
+                type: array
+                title: Response Batch Predict Batch Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /predict/form:
+    post:
+      summary: Predict Form
+      operationId: predict_form_predict_form_post
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Body_predict_form_predict_form_post'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            text/html:
+              schema:
+                type: string
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    Body_predict_form_predict_form_post:
+      properties:
+        age:
+          type: integer
+          maximum: 120.0
+          minimum: 0.0
+          title: Age
+        income:
+          type: integer
+          maximum: 100000000.0
+          minimum: 0.0
+          title: Income
+        history:
+          type: integer
+          maximum: 1.0
+          minimum: 0.0
+          title: History
+      type: object
+      required:
+      - age
+      - income
+      - history
+      title: Body_predict_form_predict_form_post
+    CreditApplication:
+      properties:
+        age:
+          type: integer
+          maximum: 120.0
+          minimum: 0.0
+          title: Age
+        income:
+          type: integer
+          maximum: 100000000.0
+          minimum: 0.0
+          title: Income
+        history:
+          type: integer
+          maximum: 1.0
+          minimum: 0.0
+          title: History
+      additionalProperties: false
+      type: object
+      required:
+      - age
+      - income
+      - history
+      title: CreditApplication
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    ModelInfo:
+      properties:
+        name:
+          type: string
+          title: Name
+        version:
+          type: string
+          title: Version
+        training_examples:
+          type: integer
+          title: Training Examples
+      type: object
+      required:
+      - name
+      - version
+      - training_examples
+      title: ModelInfo
+    Prediction:
+      properties:
+        approved:
+          type: boolean
+          title: Approved
+        probability:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Probability
+      type: object
+      required:
+      - approved
+      - probability
+      title: Prediction
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

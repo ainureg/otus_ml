@@ -1,0 +1,30 @@
+.idea/
+.vscode/
+.DS_Store
+.venv/
+venv/
+.env
+__pycache__/
+*.py[cod]
+*.zip
+
+# Локальные тесты
+.pytest_cache/
+pytest.ini
+tests/
+test/
+test_*.py
+*_test.py
+conftest.py
+.coverage
+
+# Обученные модели
+models/
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.h5
+*.safetensors
