@@ -16,7 +16,11 @@ async def inspect_response(request: Request, call_next):
     response = await call_next(request)
     print("3. После call_next: статус", response.status_code)
     if inspect_responses and request.url.path == "/example":
-        from IPython import embed; embed()
+        import readline  # Backspace и стрелки в простом режиме ввода.
+
+        from IPython import embed
+
+        embed(simple_prompt=True)
     return response
 
 
